@@ -1,192 +1,260 @@
 <!-- index.html - Avec bouton effacer historique -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SAMA BUDGET · étudiant</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <!-- Page d'inscription (visible par défaut) -->
     <div id="loginPage" class="login-page">
-        <div class="login-card">
-            <div class="logo-large">
-                <!-- Image logo pour la page d'inscription -->
-                <img src="img/Green and Black Modern Finance Logo.png" alt="SAMA BUDGET" class="logo-image-large">
-                <h1>SAMA BUDGET</h1>
-            </div>
-            <p class="login-tagline">Gérez votre budget étudiant simplement</p>
-            
-            <form id="loginForm" class="login-form">
-                <div class="form-group">
-                    <label for="studentName">Ton prénom</label>
-                    <input type="text" id="studentName" placeholder="Ex: Abdou" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="studentUniversity">Ton université / école</label>
-                    <input type="text" id="studentUniversity" placeholder="Ex: UCAD" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="studentGoal">Objectif du mois</label>
-                    <select id="studentGoal">
-                        <option value="Economiser">💰 Économiser</option>
-                        <option value="Rembourser">📚 Rembourser dettes</option>
-                        <option value="Survivre">🎓 Survivre jusqu'à la fin du mois</option>
-                        <option value="Voyager">✈️ Voyager</option>
-                    </select>
-                </div>
-                
-                <button type="submit" class="btn-login">Accéder à mon budget →</button>
-            </form>
-            
-            <p class="login-note">⚡ Sans base de données • tes données sont sauvegardées sur ton appareil</p>
+      <div class="login-card">
+        <div class="logo-large">
+          <!-- Image logo pour la page d'inscription -->
+          <img
+            src="./img/Green and Black Modern Finance Logo.png"
+            alt="SAMA BUDGET"
+            class="logo-image-large"
+          />
+          <h1>SAMA BUDGET</h1>
         </div>
+        <p class="login-tagline">Gérez votre budget étudiant simplement</p>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="studentName">Ton prénom</label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Ex: Abdou"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="studentUniversity">Ton université / école</label>
+            <input
+              type="text"
+              id="studentUniversity"
+              placeholder="Ex: UCAD"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="studentGoal">Objectif du mois</label>
+            <select id="studentGoal">
+              <option value="Economiser">💰 Économiser</option>
+              <option value="Rembourser">📚 Rembourser dettes</option>
+              <option value="Survivre">
+                🎓 Survivre jusqu'à la fin du mois
+              </option>
+              <option value="Voyager">✈️ Voyager</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-login">
+            Accéder à mon budget →
+          </button>
+        </form>
+
+        <p class="login-note">
+          ⚡ Sans base de données • tes données sont sauvegardées sur ton
+          appareil
+        </p>
+      </div>
     </div>
 
     <!-- Application principale (cachée par défaut) -->
-    <div id="appMain" style="display: none;">
-        <!-- En-tête avec prénom de l'étudiant -->
-        <header class="header">
-            <div class="logo">
-                <!-- Image logo pour l'en-tête -->
-                <img src="img/Green and Black Modern Finance Logo.png" alt="SAMA BUDGET" class="logo-image-small">
-                SAMA BUDGET
-            </div>
-            <div class="header-right">
-                <span class="greeting" id="studentGreeting">👋 Bonjour, </span>
-                <span class="current-date" id="currentDate"></span>
-            </div>
-        </header>
+    <div id="appMain" style="display: none">
+      <!-- En-tête avec prénom de l'étudiant -->
+      <header class="header">
+        <div class="logo">
+          <!-- Image logo pour l'en-tête -->
+          <img
+            src="img/Green and Black Modern Finance Logo.png"
+            alt="SAMA BUDGET"
+            class="logo-image-small"
+          />
+          SAMA BUDGET
+        </div>
+        <div class="header-right">
+          <span class="greeting" id="studentGreeting">👋 Bonjour, </span>
+          <span class="current-date" id="currentDate"></span>
+        </div>
+      </header>
 
-        <main class="dashboard">
-            <!-- Carte solde principal -->
-            <div class="balance-card">
-                <div class="balance-header">
-                    <h2>Solde disponible</h2>
-                    <span class="budget-badge" id="budgetStatus">Dans les limites</span>
-                </div>
-                <div class="big-balance" id="soldeRestant">0 FCFA</div>
-                
-                <!-- Barre de progression -->
-                <div class="progress-section">
-                    <div class="progress-info">
-                        <span>Budget utilisé</span>
-                        <span id="pourcentageInfo">0%</span>
-                    </div>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" id="progressBar" style="width:0%"></div>
-                    </div>
-                </div>
-            </div>
+      <main class="dashboard">
+        <!-- Carte solde principal -->
+        <div class="balance-card">
+          <div class="balance-header">
+            <h2>Solde disponible</h2>
+            <span class="budget-badge" id="budgetStatus">Dans les limites</span>
+          </div>
+          <div class="big-balance" id="soldeRestant">0 FCFA</div>
 
-            <!-- Budget mensuel -->
-            <div class="card">
-                <h3>📊 Budget mensuel</h3>
-                <div class="budget-input-group">
-                    <input type="number" id="budgetInput" placeholder="Ajouter au budget (FCFA)" min="0">
-                    <button class="btn-primary" id="addToBudgetBtn">Ajouter au budget</button>
-                </div>
-                <div class="current-budget" id="budgetDisplay">0 FCFA</div>
+          <!-- Barre de progression -->
+          <div class="progress-section">
+            <div class="progress-info">
+              <span>Budget utilisé</span>
+              <span id="pourcentageInfo">0%</span>
             </div>
+            <div class="progress-bar-container">
+              <div
+                class="progress-bar"
+                id="progressBar"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+        </div>
 
-            <!-- Ajouter une dépense -->
-            <div class="card">
-                <h3>➕ Nouvelle dépense</h3>
-                <div class="expense-form">
-                    <input type="text" id="nomDepense" placeholder="Nom (ex: cafeteria)">
-                    <input type="number" id="montantDepense" placeholder="Montant (FCFA)" min="0">
-                    <select id="categorieDepense">
-                        <option value="Alimentation">Alimentation</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Logement">Logement</option>
-                        <option value="Loisirs">Loisirs</option>
-                        <option value="Études">Études</option>
-                    </select>
-                    <button class="btn-success" id="ajouterDepenseBtn">Ajouter la dépense</button>
-                </div>
-            </div>
+        <!-- Budget mensuel -->
+        <div class="card">
+          <h3>📊 Budget mensuel</h3>
+          <div class="budget-input-group">
+            <input
+              type="number"
+              id="budgetInput"
+              placeholder="Ajouter au budget (FCFA)"
+              min="0"
+            />
+            <button class="btn-primary" id="addToBudgetBtn">
+              Ajouter au budget
+            </button>
+          </div>
+          <div class="current-budget" id="budgetDisplay">0 FCFA</div>
+        </div>
 
-            <!-- SECTION RAPPELS -->
-            <div class="card reminders-card">
-                <h3>⏰ Rappels par catégorie</h3>
-                <div class="reminder-form">
-                    <input type="text" id="rappelTitre" placeholder="Titre du rappel (ex: Payer loyer)">
-                    <select id="rappelCategorie">
-                        <option value="Alimentation">Alimentation</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Logement">Logement</option>
-                        <option value="Loisirs">Loisirs</option>
-                        <option value="Études">Études</option>
-                        <option value="Autre">Autre</option>
-                    </select>
-                    <input type="date" id="rappelDate">
-                    <input type="number" id="rappelMontant" placeholder="Montant estimé (FCFA)" min="0">
-                    <button class="btn-reminder" id="ajouterRappelBtn">+ Ajouter rappel</button>
-                </div>
-                
-                <div class="reminders-list" id="listeRappelsContainer"></div>
-                <p class="empty-message" id="emptyRappelsMsg">Aucun rappel pour le moment</p>
-            </div>
+        <!-- Ajouter une dépense -->
+        <div class="card">
+          <h3>➕ Nouvelle dépense</h3>
+          <div class="expense-form">
+            <input
+              type="text"
+              id="nomDepense"
+              placeholder="Nom (ex: cafeteria)"
+            />
+            <input
+              type="number"
+              id="montantDepense"
+              placeholder="Montant (FCFA)"
+              min="0"
+            />
+            <select id="categorieDepense">
+              <option value="Alimentation">Alimentation</option>
+              <option value="Transport">Transport</option>
+              <option value="Logement">Logement</option>
+              <option value="Loisirs">Loisirs</option>
+              <option value="Études">Études</option>
+            </select>
+            <button class="btn-success" id="ajouterDepenseBtn">
+              Ajouter la dépense
+            </button>
+          </div>
+        </div>
 
-            <!-- Résumé rapide -->
-            <div class="stats-row">
-                <div class="stat-card">
-                    <span class="stat-label">Budget total</span>
-                    <span class="stat-value" id="budgetDisplay2">0 FCFA</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Dépensé</span>
-                    <span class="stat-value" id="totalDepense">0 FCFA</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Restant</span>
-                    <span class="stat-value" id="soldeRestant2">0 FCFA</span>
-                </div>
-            </div>
+        <!-- SECTION RAPPELS -->
+        <div class="card reminders-card">
+          <h3>⏰ Rappels par catégorie</h3>
+          <div class="reminder-form">
+            <input
+              type="text"
+              id="rappelTitre"
+              placeholder="Titre du rappel (ex: Payer loyer)"
+            />
+            <select id="rappelCategorie">
+              <option value="Alimentation">Alimentation</option>
+              <option value="Transport">Transport</option>
+              <option value="Logement">Logement</option>
+              <option value="Loisirs">Loisirs</option>
+              <option value="Études">Études</option>
+              <option value="Autre">Autre</option>
+            </select>
+            <input type="date" id="rappelDate" />
+            <input
+              type="number"
+              id="rappelMontant"
+              placeholder="Montant estimé (FCFA)"
+              min="0"
+            />
+            <button class="btn-reminder" id="ajouterRappelBtn">
+              + Ajouter rappel
+            </button>
+          </div>
 
-            <!-- Objectif du mois -->
-            <div class="goal-card" id="goalDisplay">
-                🎯 Objectif du mois : 
-            </div>
+          <div class="reminders-list" id="listeRappelsContainer"></div>
+          <p class="empty-message" id="emptyRappelsMsg">
+            Aucun rappel pour le moment
+          </p>
+        </div>
 
-            <!-- Liste des dépenses avec bouton effacer -->
-            <div class="card">
-                <div class="card-header">
-                    <h3>📋 Dernières dépenses</h3>
-                    <div class="header-actions">
-                        <span class="depense-count" id="depenseCount">0</span>
-                        <button class="btn-clear" id="clearHistoryBtn" title="Effacer l'historique">🗑️</button>
-                    </div>
-                </div>
-                <div id="listeDepensesContainer" class="depenses-list"></div>
-                <p class="empty-message" id="emptyDepensesMsg">Aucune dépense pour le moment</p>
+        <!-- Résumé rapide -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Budget total</span>
+            <span class="stat-value" id="budgetDisplay2">0 FCFA</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Dépensé</span>
+            <span class="stat-value" id="totalDepense">0 FCFA</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Restant</span>
+            <span class="stat-value" id="soldeRestant2">0 FCFA</span>
+          </div>
+        </div>
+
+        <!-- Objectif du mois -->
+        <div class="goal-card" id="goalDisplay">🎯 Objectif du mois :</div>
+
+        <!-- Liste des dépenses avec bouton effacer -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📋 Dernières dépenses</h3>
+            <div class="header-actions">
+              <span class="depense-count" id="depenseCount">0</span>
+              <button
+                class="btn-clear"
+                id="clearHistoryBtn"
+                title="Effacer l'historique"
+              >
+                🗑️
+              </button>
             </div>
-            
-            <!-- Bouton de déconnexion -->
-            <div class="logout-section">
-                <button class="btn-logout" id="logoutBtn">🚪 Déconnexion</button>
-            </div>
-        </main>
+          </div>
+          <div id="listeDepensesContainer" class="depenses-list"></div>
+          <p class="empty-message" id="emptyDepensesMsg">
+            Aucune dépense pour le moment
+          </p>
+        </div>
+
+        <!-- Bouton de déconnexion -->
+        <div class="logout-section">
+          <button class="btn-logout" id="logoutBtn">🚪 Déconnexion</button>
+        </div>
+      </main>
     </div>
 
     <!-- Message d'alerte personnalisé -->
-    <div id="alertMessage" class="alert-message" style="display: none;"></div>
-    
+    <div id="alertMessage" class="alert-message" style="display: none"></div>
+
     <!-- Modal de confirmation -->
-    <div id="confirmModal" class="modal" style="display: none;">
-        <div class="modal-content">
-            <h3>⚠️ Confirmation</h3>
-            <p id="modalMessage">Êtes-vous sûr de vouloir effacer tout l'historique des dépenses ?</p>
-            <div class="modal-buttons">
-                <button class="btn-cancel" id="cancelModal">Annuler</button>
-                <button class="btn-confirm" id="confirmModal">Confirmer</button>
-            </div>
+    <div id="confirmModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <h3>⚠️ Confirmation</h3>
+        <p id="modalMessage">
+          Êtes-vous sûr de vouloir effacer tout l'historique des dépenses ?
+        </p>
+        <div class="modal-buttons">
+          <button class="btn-cancel" id="cancelModal">Annuler</button>
+          <button class="btn-confirm" id="confirmModal">Confirmer</button>
         </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
